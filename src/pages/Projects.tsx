@@ -81,7 +81,7 @@ export function Projects() {
         <div className="projects-grid">
           {projects.map((project) => (
             <article key={project.id} className="project-card">
-              <img src={project.image} alt={project.title} className="project-image" />
+              <img src={project.image} alt={project.title} className="project-image" loading="lazy" decoding="async" />
               <div className="project-content">
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>

@@ -97,7 +97,7 @@ export function BlogPost() {
             h3: ({ ...props }) => <h3 {...props} />,
             p: ({ ...props }) => <p {...props} />,
             img: ({ src, alt, ...props }) => (
-              <img src={src} alt={alt} style={{ maxWidth: '100%', borderRadius: '8px' }} {...props} />
+              <img src={src} alt={alt} style={{ maxWidth: '100%', borderRadius: '8px' }} loading="lazy" decoding="async" {...props} />
             ),
             code: ({ className, children, ...props }) => {
               const isInline = !className;

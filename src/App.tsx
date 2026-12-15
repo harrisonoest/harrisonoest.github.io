@@ -15,7 +15,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <HeaderSimple />
-      <main style={{ padding: '2rem 1rem', flex: 1 }}>
+      <main id="main-content" style={{ padding: '2rem 1rem', flex: 1 }}>
         <Suspense fallback={<div style={{ textAlign: 'center', padding: '2rem', color: 'var(--dimmed)' }}>Loading...</div>}>
           <Routes>
             <Route path="/" element={<About />} />

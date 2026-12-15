@@ -13,7 +13,9 @@ export function BlogPostCard({ id, image, title, category }: BlogPostCardProps) 
 
   return (
     <article className="blog-card">
-      <div className="blog-card-image" style={{ backgroundImage: `url(${image})` }} />
+      <div className="blog-card-image">
+          <img src={image} alt="" className="blog-card-img" loading="lazy" decoding="async" />
+        </div>
       <div className="blog-card-content">
         <span className="blog-card-category">#{category}</span>
         <h3 className="blog-card-title">{title}</h3>

@@ -17,36 +17,47 @@ export function HeaderSimple() {
 
   return (
     <header className="header">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <div className="header-inner">
         <div className="header-brand">
-          <a href="/">
-            <img src={yetiLogo} alt="Yeti Logo" width="40" height="40" style={{ borderRadius: '4px' }} />
+          <a href="/" aria-label="Harrison Oest home">
+            <img src={yetiLogo} alt="" width="40" height="40" style={{ borderRadius: '4px' }} loading="eager" decoding="async" />
           </a>
-          <h2 className="header-title">Harrison Oest</h2>
+          <h2 className="header-title">
+            <a href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Harrison Oest</a>
+          </h2>
         </div>
         
         <button 
-          className="header-burger" 
+          className={`header-burger ${menuOpen ? 'open' : ''}`}
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <nav className={`header-nav ${menuOpen ? 'open' : ''}`}>
-          {links.map((link) => (
-            <NavLink
-              key={link.label}
-              to={link.link}
-              className="header-link"
-              data-active={location.pathname === link.link || undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </NavLink>
-          ))}
+        <nav id="main-nav" className={`header-nav ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
+          {links.map((link) => {
+            const isActive = location.pathname === link.link;
+            return (
+              <NavLink
+                key={link.label}
+                to={link.link}
+                className="header-link"
+                data-active={isActive || undefined}
+                aria-current={isActive ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </NavLink>
+            );
+          })}
         </nav>
       </div>
     </header>

@@ -110,7 +110,7 @@ export function About() {
     <div className="container">
       <ContentColumn>
         <div className="about-hero">
-          <img src={HarrisonHeadshot} alt="Harrison Oest" className="about-avatar" />
+          <img src={HarrisonHeadshot} alt="Harrison Oest" className="about-avatar" loading="lazy" decoding="async" />
           <div className="about-intro">
             <h1>Hello!</h1>
             <p className="about-title">Lead Back End Engineer</p>

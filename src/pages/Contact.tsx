@@ -73,7 +73,10 @@ export function Contact() {
             <div className="form-row">
               <input
                 type="text"
+                id="contact-name"
                 name="name"
+                aria-label="Your name"
+                autoComplete="name"
                 placeholder="Your name"
                 value={formData.name}
                 onChange={handleChange}
@@ -81,7 +84,10 @@ export function Contact() {
               />
               <input
                 type="email"
+                id="contact-email"
                 name="email"
+                aria-label="Email address"
+                autoComplete="email"
                 placeholder="your.email@example.com"
                 value={formData.email}
                 onChange={handleChange}
@@ -90,14 +96,18 @@ export function Contact() {
             </div>
             <input
               type="text"
+              id="contact-subject"
               name="subject"
+              aria-label="Subject"
               placeholder="What is this regarding?"
               value={formData.subject}
               onChange={handleChange}
               required
             />
             <textarea
+              id="contact-message"
               name="message"
+              aria-label="Your message"
               placeholder="Your message here..."
               rows={5}
               value={formData.message}

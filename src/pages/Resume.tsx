@@ -146,6 +146,9 @@ export function Resume() {
               key={image.id}
               className={`captcha-image ${selectedImageId === image.id ? "selected" : ""}`}
               onClick={() => setSelectedImageId(image.id)}
+              role="button"
+              tabIndex={0}
+              aria-label={`Select ${image.category} image`}
               style={{ backgroundImage: `url(${image.src})` }}
             />
           ))}
