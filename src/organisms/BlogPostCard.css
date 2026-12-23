@@ -1,54 +1,73 @@
 .blog-card {
-  background: var(--surface);
-  border-radius: 8px;
-  overflow: hidden;
-  transition: transform 0.2s;
+  border-bottom: 1px solid var(--border);
 }
 
-.blog-card:hover {
-  transform: translateY(-4px);
+.blog-card-link {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
 }
 
-.blog-card-image {
-  height: 200px;
-  display: block;
-  width: 100%;
-  overflow: hidden;
-}
-
-.blog-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.blog-card-content {
-  padding: 1.5rem;
-}
-
-.blog-card-category {
-  color: var(--cyan);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.blog-card-title {
-  margin: 0.5rem 0 1rem;
+.blog-card-link:hover {
+  background: rgba(253, 252, 252, 0.04);
   color: var(--text);
 }
 
-.blog-card-button {
-  background: var(--blue);
-  color: var(--bg);
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background 0.2s;
+.blog-card-index {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
 }
 
-.blog-card-button:hover {
-  background: var(--purple);
+.blog-card-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.875rem;
+  min-width: 0;
+}
+
+.blog-card-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+  margin: 0;
+}
+
+.blog-card-category {
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+.blog-card-more {
+  font-size: 0.8125rem;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.blog-card-link:hover .blog-card-title {
+  color: var(--accent);
+}
+
+.blog-card-link:hover .blog-card-more {
+  color: var(--accent-hover);
+}
+
+@media (max-width: 560px) {
+  .blog-card-link {
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    gap: 0.625rem;
+    padding: 0.9rem 0.25rem;
+  }
+
+  .blog-card-title {
+    font-size: 1rem;
+  }
 }

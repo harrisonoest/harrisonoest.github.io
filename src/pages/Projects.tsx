@@ -1,4 +1,4 @@
-import { ContentColumn } from "../molecules/ContentColumn";
+import { IconBrandGithub } from "@tabler/icons-react";
 import "./Projects.css";
 
 interface Project {
@@ -72,34 +72,50 @@ export function Projects() {
 
   return (
     <div className="container">
-      <ContentColumn>
-        <h1>My Projects</h1>
-        <p>A collection of my recent work in web development, system programming, and data engineering.</p>
-      </ContentColumn>
+      <header className="page-head">
+        <p className="prompt">
+          <span className="user">harrison@dev</span>:~$ ls projects/
+        </p>
+        <h1>Projects</h1>
+        <p className="page-lead">
+          A collection of my recent work in web development, system programming, and data engineering.
+        </p>
+      </header>
 
-      <ContentColumn>
-        <div className="projects-grid">
-          {projects.map((project) => (
-            <article key={project.id} className="project-card">
-              <img src={project.image} alt={project.title} className="project-image" loading="lazy" decoding="async" />
-              <div className="project-content">
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className="project-tags">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="project-tag">{tag}</span>
-                  ))}
-                </div>
-                {project.repoUrl && (
-                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="project-link">
-                    View Code →
-                  </a>
-                )}
+      <div className="projects-grid">
+        {projects.map((project, index) => (
+          <article key={project.id} className="project-card">
+            <div className="project-card-top">
+              <span className="project-index">[{String(index + 1).padStart(2, "0")}]</span>
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-repo-icon"
+                  aria-label={`${project.title} on GitHub`}
+                >
+                  <IconBrandGithub size={16} stroke={1.5} />
+                </a>
+              )}
+            </div>
+            <h2 className="project-title">{project.title}</h2>
+            <p className="project-desc">{project.description}</p>
+            <div className="project-foot">
+              <div className="project-tags">
+                {project.tags.map((tag) => (
+                  <span key={tag} className="pill project-tag">{tag}</span>
+                ))}
               </div>
-            </article>
-          ))}
-        </div>
-      </ContentColumn>
+              {project.repoUrl && (
+                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="project-link">
+                  view code →
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }

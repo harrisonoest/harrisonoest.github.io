@@ -1,17 +1,3 @@
-.blog-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-  width: 100%;
-}
-
-@media (max-width: 768px) {
-  .blog-grid {
-    grid-template-columns: 1fr;
-  }
+.blog-list {
+  border-top: 1px solid var(--border);
 }

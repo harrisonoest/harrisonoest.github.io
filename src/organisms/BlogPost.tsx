@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ContentColumn } from "../molecules/ContentColumn";
 import { blogPosts } from "../content/blog/constants";
 import "./BlogPost.css";
 
@@ -39,7 +38,7 @@ export function BlogPost() {
               content = await response.text();
               break;
             }
-} catch (error) {
+          } catch (error) {
             lastError = error;
           }
         }
@@ -61,64 +60,78 @@ export function BlogPost() {
 
   if (loading) {
     return (
-      <ContentColumn>
+      <div className="container">
         <div className="loader">Loading...</div>
-      </ContentColumn>
+      </div>
     );
   }
 
   if (error || !post) {
     return (
-      <ContentColumn>
-        <p style={{ color: 'var(--red)' }}>{error || "Blog post not found"}</p>
-        <button onClick={() => navigate("/blog")}>Back to Blog</button>
-      </ContentColumn>
+      <div className="container">
+        <div className="blog-post-error">
+          <p>{error || "Blog post not found"}</p>
+          <button onClick={() => navigate("/blog")} className="button button--ghost">
+            $ cd ../blog
+          </button>
+        </div>
+      </div>
     );
   }
 
   return (
-    <ContentColumn style={{ maxWidth: '800px', margin: '0 auto' }}>
-      <div
-        className="blog-post-header"
-        style={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url(${post.image})`,
-        }}
-      >
-        <span className="blog-post-category">{post.category}</span>
-        <h1 className="blog-post-title">{post.title}</h1>
-      </div>
+    <div className="container">
+      <article className="blog-post">
+        <Link to="/blog" className="blog-post-back">
+          ← all posts
+        </Link>
 
-      <article className="blog-post-content">
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          components={{
-            h1: ({ ...props }) => <h1 {...props} />,
-            h2: ({ ...props }) => <h2 {...props} />,
-            h3: ({ ...props }) => <h3 {...props} />,
-            p: ({ ...props }) => <p {...props} />,
-            img: ({ src, alt, ...props }) => (
-              <img src={src} alt={alt} style={{ maxWidth: '100%', borderRadius: '8px' }} loading="lazy" decoding="async" {...props} />
-            ),
-            code: ({ className, children, ...props }) => {
-              const isInline = !className;
-              if (isInline) {
-                return <code className="inline-code" {...props}>{children}</code>;
-              }
-              return (
-                <pre className="code-block">
-                  <code className={className} {...props}>{children}</code>
-                </pre>
-              );
-            },
-          }}
-        >
-          {content}
-        </ReactMarkdown>
+        <header className="blog-post-header">
+          <p className="prompt">
+            <span className="user">harrison@dev</span>:~$ cat blog/{post.id}.md
+          </p>
+          <span className="blog-post-category">#{post.category}</span>
+          <h1 className="blog-post-title">{post.title}</h1>
+        </header>
 
-        <button onClick={() => navigate("/blog")} className="back-button">
-          Back to Blog
-        </button>
+        <div className="blog-post-content">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              h1: ({ children }) => <h2>{children}</h2>,
+              img: ({ src, alt }) => (
+                <img src={src} alt={alt ?? ""} loading="lazy" decoding="async" />
+              ),
+              pre: ({ children }) => <pre className="code-block">{children}</pre>,
+              code: ({ className, children }) => (
+                <code className={className ? `code-lang ${className}` : "inline-code"}>
+                  {children}
+                </code>
+              ),
+              a: ({ href, children }) => {
+                const external = typeof href === "string" && href.startsWith("http");
+                return (
+                  <a
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                  >
+                    {children}
+                  </a>
+                );
+              },
+            }}
+          >
+            {content}
+          </ReactMarkdown>
+        </div>
+
+        <footer className="blog-post-footer">
+          <Link to="/blog" className="button button--ghost">
+            $ cd ../blog
+          </Link>
+        </footer>
       </article>
-    </ContentColumn>
+    </div>
   );
 }

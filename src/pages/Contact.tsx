@@ -1,5 +1,5 @@
 import { useState, FormEvent } from "react";
-import { ContentColumn } from "../molecules/ContentColumn";
+import { IconMail, IconBrandGithub, IconBrandLinkedin, IconSend } from "@tabler/icons-react";
 import "./Contact.css";
 
 export function Contact() {
@@ -30,96 +30,110 @@ export function Contact() {
 
   return (
     <div className="container">
-      <ContentColumn>
-        <h1>Get In Touch</h1>
-        <p>Have a question or want to work together? Feel free to reach out!</p>
-      </ContentColumn>
+      <header className="page-head">
+        <p className="prompt">
+          <span className="user">harrison@dev</span>:~$ cat contact.md
+        </p>
+        <h1>Get in touch</h1>
+        <p className="page-lead">
+          Have a question or want to work together? Feel free to reach out.
+        </p>
+      </header>
 
-      <ContentColumn>
+      <div className="contact-layout">
         <div className="contact-info">
           <a href="mailto:harrison.oest@gmail.com" className="contact-card">
-            <span className="contact-icon">✉️</span>
-            <div>
-              <strong>Email</strong>
-              <p>harrison.oest@gmail.com</p>
-            </div>
+            <span className="contact-icon"><IconMail size={18} stroke={1.5} /></span>
+            <span className="contact-text">
+              <span className="contact-label">Email</span>
+              <span className="contact-value">harrison.oest@gmail.com</span>
+            </span>
           </a>
           <a href="https://github.com/harrisonoest" target="_blank" rel="noopener noreferrer" className="contact-card">
-            <span className="contact-icon">💻</span>
-            <div>
-              <strong>GitHub</strong>
-              <p>github.com/harrisonoest</p>
-            </div>
+            <span className="contact-icon"><IconBrandGithub size={18} stroke={1.5} /></span>
+            <span className="contact-text">
+              <span className="contact-label">GitHub</span>
+              <span className="contact-value">github.com/harrisonoest</span>
+            </span>
           </a>
           <a href="https://linkedin.com/in/harrisonoest" target="_blank" rel="noopener noreferrer" className="contact-card">
-            <span className="contact-icon">💼</span>
-            <div>
-              <strong>LinkedIn</strong>
-              <p>linkedin.com/in/harrisonoest</p>
-            </div>
+            <span className="contact-icon"><IconBrandLinkedin size={18} stroke={1.5} /></span>
+            <span className="contact-text">
+              <span className="contact-label">LinkedIn</span>
+              <span className="contact-value">linkedin.com/in/harrisonoest</span>
+            </span>
           </a>
         </div>
 
-        <div className="contact-form-container">
-          <h2>Send Me a Message</h2>
+        <div className="contact-form-card">
+          <h2>Send a message</h2>
 
           {submitted && (
-            <div className="success-message">
+            <div className="success-message" role="status">
               ✓ Thank you for your message. I'll get back to you as soon as possible.
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="contact-form">
             <div className="form-row">
+              <div className="field">
+                <label htmlFor="contact-name">Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="contact-email">Email</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="your.email@example.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+            </div>
+            <div className="field">
+              <label htmlFor="contact-subject">Subject</label>
               <input
                 type="text"
-                id="contact-name"
-                name="name"
-                aria-label="Your name"
-                autoComplete="name"
-                placeholder="Your name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-              />
-              <input
-                type="email"
-                id="contact-email"
-                name="email"
-                aria-label="Email address"
-                autoComplete="email"
-                placeholder="your.email@example.com"
-                value={formData.email}
+                id="contact-subject"
+                name="subject"
+                placeholder="What is this regarding?"
+                value={formData.subject}
                 onChange={handleChange}
                 required
               />
             </div>
-            <input
-              type="text"
-              id="contact-subject"
-              name="subject"
-              aria-label="Subject"
-              placeholder="What is this regarding?"
-              value={formData.subject}
-              onChange={handleChange}
-              required
-            />
-            <textarea
-              id="contact-message"
-              name="message"
-              aria-label="Your message"
-              placeholder="Your message here..."
-              rows={5}
-              value={formData.message}
-              onChange={handleChange}
-              required
-            />
-            <button type="submit" disabled={submitting}>
-              {submitting ? "Sending..." : "Send Message"}
+            <div className="field">
+              <label htmlFor="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="Your message here..."
+                rows={5}
+                value={formData.message}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            <button type="submit" className="button button--primary contact-submit" disabled={submitting}>
+              {submitting ? "$ sending..." : "$ send message"}
+              {!submitting && <IconSend size={15} stroke={1.75} />}
             </button>
           </form>
         </div>
-      </ContentColumn>
+      </div>
     </div>
   );
 }

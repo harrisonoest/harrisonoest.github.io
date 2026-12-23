@@ -1,24 +1,5 @@
+import { Link } from "react-router-dom";
 import { ContentColumn } from "../molecules/ContentColumn";
-import HarrisonHeadshot from "../assets/harrison.jpeg";
-import {
-  IconBrandTypescript,
-  IconBrandRust,
-  IconBrandCSharp,
-  IconBrandPython,
-  IconTerminal2,
-  IconBrandGolang,
-  IconBrandReact,
-  IconBrandNodejs,
-  IconPuzzle,
-  IconBrandMongodb,
-  IconBrandMysql,
-  IconDatabase,
-  IconBrandAws,
-  IconServer,
-  IconBrandDocker,
-  IconBrandUbuntu,
-  IconBrandGitlab,
-} from "@tabler/icons-react";
 import "./About.css";
 
 export function About() {
@@ -68,107 +49,108 @@ export function About() {
   const skills = [
     {
       category: "Languages",
-      items: [
-        { name: "TypeScript", icon: IconBrandTypescript },
-        { name: "Rust", icon: IconBrandRust },
-        { name: "C#", icon: IconBrandCSharp },
-        { name: "Python", icon: IconBrandPython },
-        { name: "Bash", icon: IconTerminal2 },
-        { name: "Go", icon: IconBrandGolang },
-      ],
+      items: ["TypeScript", "Rust", "C#", "Python", "Bash", "Go"],
     },
     {
       category: "Frameworks",
-      items: [
-        { name: "React", icon: IconBrandReact },
-        { name: "Node.js", icon: IconBrandNodejs },
-        { name: "QML", icon: IconPuzzle },
-        { name: "Qt", icon: IconPuzzle },
-      ],
+      items: ["React", "Node.js", "QML", "Qt"],
     },
     {
       category: "Databases",
-      items: [
-        { name: "MongoDB", icon: IconBrandMongodb },
-        { name: "PostgreSQL", icon: IconDatabase },
-        { name: "MySQL", icon: IconBrandMysql },
-      ],
+      items: ["MongoDB", "PostgreSQL", "MySQL"],
     },
     {
       category: "Infrastructure",
-      items: [
-        { name: "AWS", icon: IconBrandAws },
-        { name: "NGINX", icon: IconServer },
-        { name: "Docker", icon: IconBrandDocker },
-        { name: "Linux", icon: IconBrandUbuntu },
-        { name: "GitLab CI/CD", icon: IconBrandGitlab },
-      ],
+      items: ["AWS", "NGINX", "Docker", "Linux", "GitLab CI/CD"],
     },
   ];
 
   return (
     <div className="container">
-      <ContentColumn>
-        <div className="about-hero">
-          <img src={HarrisonHeadshot} alt="Harrison Oest" className="about-avatar" loading="lazy" decoding="async" />
-          <div className="about-intro">
-            <h1>Hello!</h1>
-            <p className="about-title">Lead Back End Engineer</p>
-            <p className="about-bio">
-              I'm a skilled developer with expertise in TypeScript, Rust, and cloud infrastructure. 
-              I specialize in designing high-availability production services, optimizing system performance, 
-              and leading development teams to deliver quality software solutions.
-            </p>
+      <section className="hero">
+        <p className="prompt hero-prompt">
+          <span className="user">harrison@dev</span>:~$ whoami
+        </p>
+        <h1 className="hero-title">
+          Harrison Oest<span className="caret">▌</span>
+        </h1>
+        <p className="role">// Lead Back End Engineer</p>
+        <p className="hero-bio">
+          I'm a skilled developer with expertise in TypeScript, Rust, and cloud infrastructure.
+          I specialize in designing high-availability production services, optimizing system performance,
+          and leading development teams to deliver quality software solutions.
+        </p>
+        <div className="hero-actions">
+          <Link to="/contact" className="button button--primary">
+            $ get in touch
+          </Link>
+          <Link to="/projects" className="button button--ghost">
+            $ view projects →
+          </Link>
+        </div>
+
+        <div className="term" aria-label="Terminal output">
+          <div className="term-bar" aria-hidden="true">
+            <span className="dot r"></span>
+            <span className="dot y"></span>
+            <span className="dot g"></span>
+            <span className="term-title">harrison@dev:~$</span>
           </div>
+          <div className="term-body">
+            <div><span className="g">$</span> ls skills/</div>
+            <div className="out">
+              typescript  rust  c#  python  bash  go  react  node.js  qml  qt
+            </div>
+            <div className="out">
+              mongodb  postgresql  mysql  aws  nginx  docker  linux  gitlab-ci
+            </div>
+            <div><span className="g">$</span> cat experience.log --latest</div>
+            <div className="out">2025.02 – present   Back End Lead Engineer @ Nagrastar, LLC</div>
+            <div><span className="g">$</span> <span className="caret term-caret">▌</span></div>
+          </div>
+        </div>
+      </section>
+
+      <ContentColumn>
+        <h2 className="section-title"><span className="hash">##</span>Skills</h2>
+        <div className="skill-list">
+          {skills.map((skillGroup) => (
+            <div key={skillGroup.category} className="skill-row">
+              <span className="skill-key">{skillGroup.category}</span>
+              <span className="skill-vals">{skillGroup.items.join(" · ")}</span>
+            </div>
+          ))}
         </div>
       </ContentColumn>
 
       <ContentColumn>
-        <h2>Skills</h2>
-        {skills.map((skillGroup) => (
-          <div key={skillGroup.category} className="skill-category">
-            <h3>{skillGroup.category}</h3>
-            <div className="skills-grid">
-              {skillGroup.items.map((skill) => (
-                <span key={skill.name} className="skill-tag">
-                  <skill.icon size={20} stroke={1.5} />
-                  {skill.name}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </ContentColumn>
-
-      <ContentColumn>
-        <h2>Experience</h2>
-        {experiences.map((exp, index) => (
-          <div key={exp.title} className="experience-item">
-            <div className="experience-header">
-              <div>
-                <h4>{exp.title}</h4>
-                <p className="experience-company">{exp.company}</p>
+        <h2 className="section-title"><span className="hash">##</span>Experience</h2>
+        <div className="jobs">
+          {experiences.map((exp) => (
+            <article key={exp.title} className="job">
+              <div className="job-head">
+                <h3>{exp.title} <span className="at">@</span> {exp.company}</h3>
+                <span className="period">[{exp.period}]</span>
               </div>
-              <span className="experience-period">{exp.period}</span>
-            </div>
-            <ul className="experience-list">
-              {exp.description.map((item, i) => (
-                <li key={i}>{item}</li>
-              ))}
-            </ul>
-            {index !== experiences.length - 1 && <hr className="divider" />}
-          </div>
-        ))}
+              <ul>
+                {exp.description.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </ContentColumn>
 
       <ContentColumn>
-        <h2>Education</h2>
-        <div className="experience-header">
-          <div>
-            <h4>B.S. Computer Science + Business</h4>
-            <p className="experience-company">Colorado School of Mines</p>
-          </div>
-          <span className="experience-period">May 2020</span>
+        <h2 className="section-title"><span className="hash">##</span>Education</h2>
+        <div className="jobs">
+          <article className="job job--edu">
+            <div className="job-head">
+              <h3>B.S. Computer Science + Business <span className="at">@</span> Colorado School of Mines</h3>
+              <span className="period">[May 2020]</span>
+            </div>
+          </article>
         </div>
       </ContentColumn>
     </div>
